@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Number Guessing Game</title>
+    <!-- CSS Link Start  -->
+    <link rel="stylesheet" href="src/output.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <!-- CSS Link End  -->
+
+    <!-- Google Font Link Start  -->
+
+    <!-- Poppin Link Start  -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Asimovian&family=Barlow+Condensed:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Covered+By+Your+Grace&family=Dancing+Script:wght@400..700&family=Epunda+Slab:ital,wght@0,300..900;1,300..900&family=Heebo:wght@100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Jost:ital,wght@0,100..900;1,100..900&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Oswald:wght@200..700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Poppin Link End  -->
+
+    <!-- Google Font Link End  -->
+  </head>
+  <body>
+    <!-- Home Screen Part Start  -->
+    <div
+      class="w-[800px] bg-white py-[100px] m-auto mt-[100px] text-center"
+      id="homeScreen"
+    >
+      <h3 id="gamingHeading" class="font-popp font-bold text-3xl text-black">
+        Wanna Play Game?
+      </h3>
+      <input
+        id="nameInput"
+        type="text"
+        placeholder="Please write your name"
+        class="rounded-[79px] border border-[#D9D9D9] w-[400px] py-3 px-6 mt-[30px] mb-[20px] focus:outline-none font-popp text-[16px]"
+      />
+      <div class="">
+        <button
+          id="startBtn"
+          class="py-[10px] px-[40px] rounded-[53px] bg-[#7041D3] font-popp font-bold text-[16px] text-white"
+        >
+          Start Game
+        </button>
+      </div>
+      <div class="">
+        <button
+          id="errorMsg"
+          class="rounded-[5px] py-[10px] px-[120px] font-popp font-bold text-[25px] text-white mt-[35px] bg-[#CC3030]"
+          hidden
+        >
+          Name Is Missing
+        </button>
+      </div>
+    </div>
+    <!-- Home Screen Part End  -->
+
+    <!-- Player One Screen Part Start  -->
+    <div
+      class="w-[800px] bg-white py-[100px] m-auto mt-[100px] text-center"
+      id="playerOneScreen"
+      hidden
+    >
+      <h3 id="playerOneName" class="font-popp font-bold text-3xl text-black">
+        Player - 1
+      </h3>
+      <input
+        id="playerOneNumberInput"
+        type="number"
+        placeholder="Please type a number between 0 to 20"
+        class="rounded-[79px] border border-[#D9D9D9] w-[400px] py-3 px-6 mt-[30px] mb-[20px] focus:outline-none font-popp text-[16px]"
+      />
+      <div class="" id="warningOneForP1" hidden>
+        <h3 class="text-[20px] text-red-600 font-black mb-[20px]">
+          PLEASE TYPE A NUMBER BETWEEN 0 TO 20
+        </h3>
+      </div>
+      <div class="">
+        <button
+          id="playerOneSubmitBtn"
+          class="py-[10px] px-[40px] rounded-[53px] bg-[#7041D3] font-popp font-bold text-[16px] text-white"
+        >
+          Let’s Play
+        </button>
+      </div>
+      <div class="">
+        <button
+          id="missingNumberMsg"
+          class="rounded-[5px] py-[10px] px-[120px] font-popp font-bold text-[25px] text-white mt-[35px] bg-[#CC3030]"
+          hidden
+        >
+          Please give a number
+        </button>
+      </div>
+    </div>
+    <!-- Player One Screen Part End  -->
+
+    <!-- Player Two Screen Part Start  -->
+    <div
+      class="w-[800px] bg-white py-[100px] m-auto mt-[100px] text-center"
+      id="playerTwoScreen"
+      hidden
+    >
+      <h3 id="playerTwoName" class="font-popp font-bold text-3xl text-black">
+        Player - 2
+      </h3>
+      <input
+        id="playerTwoNameInput"
+        type="text"
+        placeholder="Please write your name"
+        class="rounded-[79px] border border-[#D9D9D9] w-[400px] py-3 px-6 mt-[30px] mb-[20px] focus:outline-none font-popp text-[16px]"
+      />
+      <div class="">
+        <button
+          id="playerTwoStartBtn"
+          class="py-[10px] px-[40px] rounded-[53px] bg-[#7041D3] font-popp font-bold text-[16px] text-white"
+        >
+          Start Game
+        </button>
+      </div>
+      <div class="">
+        <button
+          id="missingNameMsg"
+          hidden
+          class="rounded-[5px] py-[10px] px-[120px] font-popp font-bold text-[25px] text-white mt-[35px] bg-[#CC3030]"
+        >
+          Name Is Missing
+        </button>
+      </div>
+    </div>
+    <!-- Player Two Screen Part End  -->
+
+    <!-- Player Two Chance One Part Start  -->
+    <div
+      class="w-[800px] bg-white py-[100px] m-auto mt-[100px] text-center"
+      id="playerTwoC1"
+      hidden
+    >
+      <h3 id="playerTwoC1Name" class="font-popp font-bold text-3xl text-black">
+        Player - 2
+      </h3>
+      <h4 class="text-[16px] text-black font-bold font-popps mt-[10px]">
+        Chance - 1
+      </h4>
+      <h3
+        class="text-[20px] text-teal-500 font-semibold font-popps mt-[10px] mb--{15px}"
+      >
+        Clue: It is between 0 to 20
+      </h3>
+      <input
+        id="playerTwoC1Input"
+        type="number"
+        placeholder="Guess a number."
+        class="rounded-[79px] border border-[#D9D9D9] w-[400px] py-3 px-6 mt-[30px] mb-[20px] focus:outline-none font-popp text-[16px]"
+      />
+      <div class="">
+        <button
+          id="guessOne"
+          class="py-[10px] px-[40px] rounded-[53px] bg-[#7041D3] font-popp font-bold text-[16px] text-white"
+        >
+          Guess
+        </button>
+      </div>
+      <div class="">
+        <button
+          id="wrongC1"
+          class="rounded-[5px] py-[10px] px-[120px] font-popp font-bold text-[25px] text-white mt-[35px] bg-[#CC3030]"
+          hidden
+        >
+          Please give a number
+        </button>
+      </div>
+    </div>
+    <!-- Player Two Chance One Part End  -->
+
+    <!-- Player Two Chance Two Part Start  -->
+    <div
+      class="w-[800px] bg-white py-[100px] m-auto mt-[100px] text-center"
+      id="playerTwoC2"
+      hidden
+    >
+      <h3 id="playerTwoC2Name" class="font-popp font-bold text-3xl text-black">
+        Player - 2
+      </h3>
+      <h4 class="text-[20px] text-red-300 font-bold font-popps mt-[10px]">
+        Sorry. You were wrong. You have four more chances.
+      </h4>
+      <h4 class="text-[16px] text-blue-600 font-bold font-popps mt-[10px]">
+        Chance - 2
+      </h4>
+      <h3
+        class="text-[20px] text-teal-500 font-semibold font-popps mt-[10px] mb--{15px}"
+      >
+        Clue: It is between 0 to 20
+      </h3>
+      <input
+        id="playerTwoC2Input"
+        type="number"
+        placeholder="Guess a number"
+        class="rounded-[79px] border border-[#D9D9D9] w-[400px] py-3 px-6 mt-[30px] mb-[20px] focus:outline-none font-popp text-[16px]"
+      />
+      <div class="">
+        <button
+          id="guessTwo"
+          class="py-[10px] px-[40px] rounded-[53px] bg-[#7041D3] font-popp font-bold text-[16px] text-white"
+        >
+          Guess
+        </button>
+      </div>
+      <div class="">
+        <button
+          id="wrongC2"
+          class="rounded-[5px] py-[10px] px-[120px] font-popp font-bold text-[25px] text-white mt-[35px] bg-[#CC3030]"
+          hidden
+        >
+          Please give a number
+        </button>
+      </div>
+    </div>
+    <!-- Player Two Chance Two Part End  -->
+
+    <!-- Player Two Chance Three Part Start  -->
+    <div
+      class="w-[800px] bg-white py-[100px] m-auto mt-[100px] text-center"
+      id="playerTwoC3"
+      hidden
+    >
+      <h3 id="playerTwoC3Name" class="font-popp font-bold text-3xl text-black">
+        Player - 2
+      </h3>
+      <h4 class="text-[20px] text-red-400 font-bold font-popps mt-[10px]">
+        Sorry. You were wrong. You have three more chances.
+      </h4>
+      <h4 class="text-[16px] text-blue-600 font-bold font-popps mt-[10px]">
+        Chance - 3
+      </h4>
+      <h3
+        class="text-[20px] text-teal-500 font-semibold font-popps mt-[10px] mb--{15px}"
+      >
+        Clue: It is between 0 to 20
+      </h3>
+      <input
+        id="playerTwoC3Input"
+        type="number"
+        placeholder="Guess a number"
+        class="rounded-[79px] border border-[#D9D9D9] w-[400px] py-3 px-6 mt-[30px] mb-[20px] focus:outline-none font-popp text-[16px]"
+      />
+      <div class="">
+        <button
+          id="guessThree"
+          class="py-[10px] px-[40px] rounded-[53px] bg-[#7041D3] font-popp font-bold text-[16px] text-white"
+        >
+          Guess
+        </button>
+      </div>
+      <div class="">
+        <button
+          id="wrongC3"
+          class="rounded-[5px] py-[10px] px-[120px] font-popp font-bold text-[25px] text-white mt-[35px] bg-[#CC3030]"
+          hidden
+        >
+          Please give a number
+        </button>
+      </div>
+    </div>
+    <!-- Player Two Chance Three Part End  -->
+
+    <!-- Player Two Chance Four Part Start  -->
+    <div
+      class="w-[800px] bg-white py-[100px] m-auto mt-[100px] text-center"
+      id="playerTwoC4"
+      hidden
+    >
+      <h3 id="playerTwoC4Name" class="font-popp font-bold text-3xl text-black">
+        Player - 2
+      </h3>
+      <h4 class="text-[20px] text-red-500 font-bold font-popps mt-[10px]">
+        Sorry. You were wrong. You have two more chances.
+      </h4>
+      <h4 class="text-[16px] text-blue-600 font-bold font-popps mt-[10px]">
+        Chance - 4
+      </h4>
+      <h3
+        class="text-[20px] text-teal-500 font-semibold font-popps mt-[10px] mb--{15px}"
+      >
+        Clue: It is between 0 to 20
+      </h3>
+      <input
+        id="playerTwoC4Input"
+        type="number"
+        placeholder="Guess a number"
+        class="rounded-[79px] border border-[#D9D9D9] w-[400px] py-3 px-6 mt-[30px] mb-[20px] focus:outline-none font-popp text-[16px]"
+      />
+      <div class="">
+        <button
+          id="guessFour"
+          class="py-[10px] px-[40px] rounded-[53px] bg-[#7041D3] font-popp font-bold text-[16px] text-white"
+        >
+          Guess
+        </button>
+      </div>
+      <div class="">
+        <button
+          id="wrongC4"
+          class="rounded-[5px] py-[10px] px-[120px] font-popp font-bold text-[25px] text-white mt-[35px] bg-[#CC3030]"
+          hidden
+        >
+          Please give a number
+        </button>
+      </div>
+    </div>
+    <!-- Player Two Chance Four Part End  -->
+
+    <!-- Player Two Chance Four Part Start  -->
+    <div
+      class="w-[800px] bg-white py-[100px] m-auto mt-[100px] text-center"
+      id="playerTwoC5"
+      hidden
+    >
+      <h3 id="playerTwoC5Name" class="font-popp font-bold text-3xl text-black">
+        Player - 2
+      </h3>
+      <h4 class="text-[20px] text-red-600 font-bold font-popps mt-[10px]">
+        Sorry. You were wrong. You have one more chance.
+      </h4>
+      <h4 class="text-[16px] text-blue-600 font-bold font-popps mt-[10px]">
+        Chance - 5
+      </h4>
+      <h3
+        class="text-[20px] text-teal-500 font-semibold font-popps mt-[10px] mb--{15px}"
+      >
+        Clue: It is between 0 to 20
+      </h3>
+      <input
+        id="playerTwoC5Input"
+        type="number"
+        placeholder="Guess a number"
+        class="rounded-[79px] border border-[#D9D9D9] w-[400px] py-3 px-6 mt-[30px] mb-[20px] focus:outline-none font-popp text-[16px]"
+      />
+      <div class="">
+        <button
+          id="guessFive"
+          class="py-[10px] px-[40px] rounded-[53px] bg-[#7041D3] font-popp font-bold text-[16px] text-white"
+        >
+          Guess
+        </button>
+      </div>
+      <div class="">
+        <button
+          id="wrongC5"
+          class="rounded-[5px] py-[10px] px-[120px] font-popp font-bold text-[25px] text-white mt-[35px] bg-[#CC3030]"
+          hidden
+        >
+          Please give a number
+        </button>
+      </div>
+    </div>
+    <!-- Player Two Chance Five Part End  -->
+
+    <!-- Winner Part Start  -->
+    <div
+      class="w-[800px] bg-white py-[100px] m-auto mt-[100px] text-center"
+      id="winnerPart"
+      hidden
+    >
+      <h2 class="font-popp font-bold text-4xl text-black">Congratulations!</h2>
+      <h3
+        class="mt-[20px] font-popp font-semibold text-3xl text-black"
+        id="winnerName"
+      ></h3>
+      <h3
+        class="mt-[20px] font-popp font-semibold text-3xl text-purple-400"
+        id="winnerNumber"
+      ></h3>
+      <h2 class="font-popp font-bold text-4xl text-green-800 mt-[30px]">
+        You have won the game.
+      </h2>
+    </div>
+    <!-- Winner Part End  -->
+
+    <!-- JS Link Start  -->
+    <script src="js/script.js"></script>
+    <!-- JS Link End  -->
+  </body>
+</html>
